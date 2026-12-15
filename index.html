@@ -194,7 +194,7 @@
 
   .tiles {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 18px;
   }
 
@@ -256,6 +256,7 @@
   }
 
   .story-grid.wide-media { grid-template-columns: 1.6fr 1fr; }
+  .story.flip .story-grid.wide-media { grid-template-columns: 1fr 1.6fr; }
 
   .story.flip .story-media { order: 2; }
   .story.flip .story-steps { order: 1; }
@@ -282,6 +283,7 @@
 
   /* CAD renders read best on their own white background */
   .media-frame.light { background: #fff; }
+  .media-frame.photo-wide { height: auto; aspect-ratio: 3 / 2; }
   .media-frame.wide { height: auto; aspect-ratio: 16 / 9; }
 
   .media-frame img {
@@ -399,7 +401,7 @@
 
   /* ================= TABLET ================= */
   @media (max-width: 1000px) {
-    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
     .story-grid { gap: 36px; }
   }
 
@@ -426,6 +428,7 @@
     .btn.ghost { margin-left: 0; }
 
     .tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .tile:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
     .tile span { font-size: 0.85rem; }
 
     .story { padding: 56px 0 10px; }
@@ -452,6 +455,7 @@
       pointer-events: none;
     }
     .story-grid.wide-media .story-media { height: auto; }
+    .media-frame.photo-wide { aspect-ratio: 3 / 2; }
     .media-frame.wide { height: auto; aspect-ratio: 16 / 9; }
     .story-steps { padding: 2vh 0 8vh; }
     .step {
@@ -509,6 +513,7 @@
     <h2 class="section-title reveal">Selected Work</h2>
     <div class="tiles reveal">
       <a href="#xlr" class="tile"><img src="images/ATOMRender.1.jpg" alt="" loading="lazy"><span>XLR Industries<small>Design Engineer Intern</small></span></a>
+      <a href="#quikrstuff" class="tile"><img src="images/quikrstuff-rack.jpg" alt="" loading="lazy"><span>QuikrStuff<small>Assembly Technician</small></span></a>
       <a href="#rockets" class="tile"><img src="images/Launch_Photo_1.jpg" alt="" loading="lazy"><span>CMU Rocket Club<small>Co-Founder &amp; Team Leader</small></span></a>
       <a href="#aircraft" class="tile"><img src="images/plane2.jpg" class="fit" alt="" loading="lazy"><span>RC Aircraft<small>Personal Project</small></span></a>
       <a href="#longboard" class="tile"><img src="images/truck1.png" class="fit" alt="" loading="lazy"><span>Longboard Truck<small>Personal Project</small></span></a>
@@ -566,24 +571,41 @@
 </section>
 
 <!-- ================= EXPERIENCE: QUIKRSTUFF ================= -->
-<section class="story story-solo" id="quikrstuff">
+<section class="story flip" id="quikrstuff">
   <div class="wrap">
-    <div class="solo-card reveal">
+    <div class="story-head reveal">
       <span class="eyebrow">Experience</span>
       <h2>Assembly Technician — QuikrStuff</h2>
       <p class="meta">Grand Junction, CO · May 2025 – August 2025</p>
-      <ul>
-        <li>Assembled mechanical and structural subassemblies for production products, including toolless hitch attachments and modular bike racks</li>
-        <li>Operated Haas ST-series CNC lathes, verifying quality and adherence to specifications through precise measurement</li>
-        <li>Supported product development and prototype testing for next-generation designs</li>
-      </ul>
+    </div>
+    <div class="story-grid wide-media">
+      <div class="story-media">
+        <div class="media-frame photo-wide">
+          <img src="images/quikrstuff-rack.jpg" alt="QuikrStuff modular rack system showing mechanical subassemblies" loading="lazy">
+        </div>
+      </div>
+      <div class="story-steps">
+        <div class="step" data-img="0">
+          <h3>Production subassemblies</h3>
+          <p>Assembled mechanical and structural subassemblies for production products, including toolless hitch attachments and modular bike racks.</p>
+        </div>
+        <div class="step" data-img="0">
+          <h3>On the lathe</h3>
+          <p>Operated Haas ST-series CNC lathes, verifying quality and adherence to specifications through precise measurement.</p>
+        </div>
+        <div class="step" data-img="0">
+          <h3>Next-generation designs</h3>
+          <p>Supported product development and prototype testing for next-generation designs.</p>
+          <div class="chips"><span>Assembly</span><span>Haas CNC lathes</span><span>Inspection</span><span>Prototype testing</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ================= PROJECT: ROCKET CLUB ================= -->
 <div id="projects"></div>
-<section class="story flip" id="rockets">
+<section class="story" id="rockets">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Leadership &amp; Projects</span>
@@ -624,7 +646,7 @@
 </section>
 
 <!-- ================= PROJECT: RC AIRCRAFT ================= -->
-<section class="story" id="aircraft">
+<section class="story flip" id="aircraft">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Personal Project · 2025</span>
@@ -669,7 +691,7 @@
 </section>
 
 <!-- ================= PROJECT: LONGBOARD TRUCK ================= -->
-<section class="story flip" id="longboard">
+<section class="story" id="longboard">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Personal Project</span>
@@ -710,7 +732,7 @@
 </section>
 
 <!-- ================= ABOUT ================= -->
-<section class="story" id="about">
+<section class="story flip" id="about">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">About Me</span>
@@ -782,6 +804,32 @@
 
 <script>
 (function () {
+  // Always open at the top (name and intro). Phones otherwise reopen at the last
+  // scroll position, or jump to a section left in the address bar (#experience).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const startHash = location.hash;
+  if (startHash) {
+    // A link from an old page (e.g. XLR.html -> #xlr) still lands on its section once,
+    // then the address is cleaned so a refresh or revisit starts at the top.
+    history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', () => {
+      const t = document.querySelector(startHash);
+      if (t) t.scrollIntoView();
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
+
+  // Section links scroll smoothly without putting #section into the address
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
   // Keep the measured header height in a CSS variable so pinned photos sit right below it
   const header = document.querySelector('header');
   const setHH = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
