@@ -135,6 +135,15 @@ a.back {
     grid-template-columns: 1fr;
   }
 }
+
+/* PHONE LAYOUT */
+@media (max-width: 700px) {
+  header { padding: 14px 20px; }
+  .page-title { margin: 30px auto 20px; }
+  .page-title h1 { font-size: 2rem; }
+  .about-stack { margin: 20px auto 40px; padding: 0 16px; }
+  .about-textbox, .skills-detail { padding: 24px 20px; }
+}
 </style>
 </head>
 <body>
@@ -144,7 +153,7 @@ a.back {
 
 <div class="page-title">
   <h1>About Me</h1>
-  <p>In the realm of engineering my passion lies in finding robust design solutions, engaging in hands on prototyping, and finding solutions that impact people daily. My core interests pertain to environmentally focused and sustainable engineering projects, like electric transportation, nuclear energy projects, and automation</p>
+  <p>In the realm of engineering my passion lies in finding robust design solutions, engaging in hands on prototyping, and finding solutions that impact people daily. My core interests pertain to environmentally focused and sustainable engineering projects, like electric transportation, nuclear energy projects, and automation.</p>
 </div>
 
 <div class="about-stack">
@@ -164,8 +173,8 @@ a.back {
       <div>
         <h3>Design & CAD</h3>
         <ul>
-          <li>Fusion 360 & Solidworks: Complex surface modeling, Manufacturer ready solid files and drawings, Function based modeling</li>
-          <li>GD&T Principles: Produced technical part drawings including material proccesses and treatments to be quoted by manufactuers</li>
+          <li>Fusion 360 & SolidWorks: Complex surface modeling, Manufacturer ready solid files and drawings, Function based modeling</li>
+          <li>GD&T Principles: Produced technical part drawings including material processes and treatments to be quoted by manufacturers</li>
           <li>3D Printing & Fabrication: Modeled and printed assemblies for product prototyping as well as personal projects</li>
         </ul>
       </div>
@@ -173,7 +182,7 @@ a.back {
         <h3>Analysis & Technical</h3>
         <ul>
           <li>Programming — MATLAB, Excel, HTML</li>
-          <li>Data Analysis — Performed root sum squared analysis on manufactured parts for an evolution of an exisitng product</li>
+          <li>Data Analysis — Performed root-sum-square analysis on manufactured parts for an evolution of an existing product</li>
           <li>Simulation Tools & Component Design — Modeled variants of existing products and ran static stress simulations in SolidWorks Simulation to reduce deflection under load, then implemented the successful designs</li>
         </ul>
       </div>

@@ -100,6 +100,23 @@ a.back {
 .content p {
   color: #333333;
 }
+
+/* PHONE LAYOUT */
+@media (max-width: 700px) {
+  header { padding: 14px 20px; }
+  .carousel {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 20px 16px;
+  }
+  .carousel button { padding: 8px 10px; font-size: 1.2rem; }
+  .content {
+    margin: 20px 16px 40px;
+    padding: 16px 20px;
+  }
+  .content h1 { font-size: 1.6rem; line-height: 1.25; }
+  .content h2 { font-size: 1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -109,21 +126,21 @@ a.back {
 
 <!-- FIXED CAROUSEL STRUCTURE -->
 <div class="carousel">
-  <div class="slide active"><img src="images/truck1.png"></div>
-  <div class="slide"><img src="images/truck2.png"></div>
-  <div class="slide"><img src="images/truck3.png"></div>
-  <div class="slide"><img src="images/truck4.png"></div>
-  <div class="slide"><img src="images/truck5.png"></div>
-  <div class="slide"><img src="images/truck6.png"></div>
+  <div class="slide active"><img src="images/truck1.png" alt="Assembled longboard truck"></div>
+  <div class="slide"><img src="images/truck2.png" alt="Truck assembly front view"></div>
+  <div class="slide"><img src="images/truck3.png" alt="Transparent view of bushings and kingpin"></div>
+  <div class="slide"><img src="images/truck4.png" alt="Dimensioned drawing of the truck mount"></div>
+  <div class="slide"><img src="images/truck5.png" alt="Truck hanger"></div>
+  <div class="slide"><img src="images/truck6.png" alt="Truck baseplate"></div>
 
-  <button class="prev">❮</button>
-  <button class="next">❯</button>
+  <button class="prev" aria-label="Previous image">❮</button>
+  <button class="next" aria-label="Next image">❯</button>
 </div>
 
 <div class="content">
   <h1>Project Description</h1>
   <p>The goal of this project was to model and design a real world assembly using measuring techniques and applicable tolerancing.</p>
-  <p>This design contains all necessary parts to construct a functioning skateboard truck, including the skateboard mount, the hangar, bushings, washers, and the mounting kingpin.</p>
+  <p>This design contains all necessary parts to construct a functioning skateboard truck, including the skateboard mount, the hanger, bushings, washers, and the mounting kingpin.</p>
 </div>
 
 <script>
@@ -154,11 +171,21 @@ function resetInterval() {
     showSlide((index + 1) % slides.length);
   }, intervalTime);
 }
+
+// Swipe on touch screens
+(function() {
+  const box = document.querySelector('.carousel');
+  let startX = null;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < 40) return;
+    (dx < 0 ? document.querySelector('.next') : document.querySelector('.prev')).click();
+  });
+})();
 </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
