@@ -804,6 +804,32 @@
 
 <script>
 (function () {
+  // Always open at the top (name and intro). Phones otherwise reopen at the last
+  // scroll position, or jump to a section left in the address bar (#experience).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const startHash = location.hash;
+  if (startHash) {
+    // A link from an old page (e.g. XLR.html -> #xlr) still lands on its section once,
+    // then the address is cleaned so a refresh or revisit starts at the top.
+    history.replaceState(null, '', location.pathname + location.search);
+    window.addEventListener('load', () => {
+      const t = document.querySelector(startHash);
+      if (t) t.scrollIntoView();
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
+
+  // Section links scroll smoothly without putting #section into the address
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
   // Keep the measured header height in a CSS variable so pinned photos sit right below it
   const header = document.querySelector('header');
   const setHH = () => document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px');
