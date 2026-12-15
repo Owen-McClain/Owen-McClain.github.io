@@ -131,15 +131,15 @@
   /* ================= PROJECTS ================= */
   .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
   }
 
   .project-card {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 160px;
+    flex-direction: column;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
     text-align: center;
     text-decoration: none;
     background: var(--cream);
@@ -155,10 +155,42 @@
     border-color: var(--accent);
   }
 
+  .project-card img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    background: #fff;
+  }
+
+  /* CAD renders sit on white, so show the whole part instead of cropping it */
+  .project-card img.fit {
+    object-fit: contain;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
   .project-card h3 {
     margin: 0;
     font-size: 1.2rem;
-    padding: 0 10px;
+    padding: 14px 10px;
+    border-top: 5px solid var(--navy);
+  }
+
+  @media (max-width: 900px) {
+    .projects {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .projects {
+      grid-template-columns: 1fr;
+    }
+    .project-card {
+      aspect-ratio: 4 / 3;
+    }
   }
 
   /* ================= EXPERIENCE ================= */
@@ -301,6 +333,59 @@
     }
   }
 
+  /* ================= PHONE LAYOUT ================= */
+  @media (max-width: 700px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 20px;
+    }
+    .logo {
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+    nav a {
+      margin-left: 0;
+      padding: 4px 0;
+    }
+    section {
+      padding: 40px 20px;
+    }
+    h2 {
+      font-size: 1.9rem;
+    }
+    .hero-wrap {
+      height: auto;
+      min-height: 480px;
+      padding: 60px 0;
+    }
+    .hero-text h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+    }
+    .hero-text p {
+      font-size: 1.05rem;
+    }
+    .experience-card {
+      height: 110px;
+    }
+    .about-textbox {
+      padding: 24px;
+    }
+    .about-carousel {
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+    }
+    .contact {
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* ================= FOOTER / CONTACT ================= */
   footer {
     padding: 40px;
@@ -366,14 +451,17 @@
   <div class="projects">
 
     <a href="aircraft.html" class="project-card">
+      <img src="images/plane2.jpg" class="fit" alt="RC aircraft CAD model" loading="lazy">
       <h3>Aircraft CAD Model</h3>
     </a>
     
     <a href="rockets.html" class="project-card">
+      <img src="images/Launch_Photo_1.jpg" alt="Rocket Club launch" loading="lazy">
       <h3>Colorado Mesa University Rocket Club</h3>
     </a>
     
     <a href="skateboard.html" class="project-card">
+      <img src="images/truck1.png" class="fit" alt="Longboard truck assembly CAD render" loading="lazy">
       <h3>Longboard Truck Assembly</h3>
     </a>
 
@@ -400,13 +488,13 @@
 
     <div class="about-carousel">
       <!-- REPLACE-ABOUT-IMAGE-1 through 4: swap these srcs for your own photos -->
-      <div class="slide"><img src="images/professional.png" alt=""></div>
-      <div class="slide active"><img src="images/work.jpg" alt=""></div>
-      <div class="slide"><img src="images/photo1.JPG" alt=""></div>
-      <div class="slide"><img src="images/photo2.jpg" alt=""></div>
+      <div class="slide"><img src="images/professional.png" alt="Owen McClain professional headshot"></div>
+      <div class="slide active"><img src="images/work.jpg" alt="Owen McClain portrait"></div>
+      <div class="slide"><img src="images/photo1.JPG" alt="Owen mountain biking"></div>
+      <div class="slide"><img src="images/photo2.jpg" alt="Owen snowboarding"></div>
 
-      <button class="prev">❮</button>
-      <button class="next">❯</button>
+      <button class="prev" aria-label="Previous photo">❮</button>
+      <button class="next" aria-label="Next photo">❯</button>
     </div>
 
   </div>
@@ -420,7 +508,7 @@
 </section>
 
 <footer>
-  © 2025 Owen McClain — Engineering Portfolio
+  © 2026 Owen McClain — Engineering Portfolio
 </footer>
 
 <script>
@@ -446,6 +534,20 @@ document.querySelector('.about-carousel .prev').onclick = () => {
 let aboutSlideInterval = setInterval(() => {
   showAboutSlide((aboutIndex + 1) % aboutSlides.length);
 }, aboutIntervalTime);
+
+// Swipe on touch screens
+(function() {
+  const box = document.querySelector('.about-carousel');
+  let startX = null;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < 40) return;
+    document.querySelector(dx < 0 ? '.about-carousel .next' : '.about-carousel .prev').click();
+  });
+})();
 
 function resetAboutInterval() {
   clearInterval(aboutSlideInterval);

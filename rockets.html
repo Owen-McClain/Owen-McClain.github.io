@@ -100,6 +100,23 @@ a.back {
 .content p {
   color: #333333;
 }
+
+/* PHONE LAYOUT */
+@media (max-width: 700px) {
+  header { padding: 14px 20px; }
+  .carousel {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 20px 16px;
+  }
+  .carousel button { padding: 8px 10px; font-size: 1.2rem; }
+  .content {
+    margin: 20px 16px 40px;
+    padding: 16px 20px;
+  }
+  .content h1 { font-size: 1.6rem; line-height: 1.25; }
+  .content h2 { font-size: 1.25rem; }
+}
 </style>
 </head>
 <body>
@@ -109,22 +126,22 @@ a.back {
 
 <!-- FIXED CAROUSEL STRUCTURE -->
 <div class="carousel">
-  <div class="slide active"><img src="images/Team_Photo_2.jpg"></div>
-  <div class="slide"><img src="images/Launch_Photo_1.jpg"></div>
-  <div class="slide"><img src="images/launch.eureka.jpg"></div>
-  <div class="slide"><img src="images/rocket3.jpg"></div>
+  <div class="slide active"><img src="images/Team_Photo_2.jpg" alt="Rocket Club team at the launch rail"></div>
+  <div class="slide"><img src="images/Launch_Photo_1.jpg" alt="Rocket launch"></div>
+  <div class="slide"><img src="images/launch.eureka.jpg" alt="Rocket Club launch day"></div>
+  <div class="slide"><img src="images/rocket3.jpg" alt="Finished model rocket"></div>
 
-  <button class="prev">❮</button>
-  <button class="next">❯</button>
+  <button class="prev" aria-label="Previous image">❮</button>
+  <button class="next" aria-label="Next image">❯</button>
 </div>
 
 <div class="content">
   <h1>Rocket Club Projects & Activities</h1>
-  <p>1. Competed and won in the first annual Colorado Space Grant Consortium rock competition</p>  
-  <p>2. Built automatic parachute deployment system using altimeters, and black powder charges</p>
-  <p>3. Designed and built a variety of model rockets and associated parts given strict design contraints</p>
-  <p>4. Analyze key concepts like center of pressure and gravity in different rockets to acheieve mission goals</p>
-  <p>5. Manage project deadlines and work collaboratively to complete projects by chosen dates</p>
+  <p>1. Competed in and won the first annual Colorado Space Grant Consortium rocket competition</p>  
+  <p>2. Built automatic parachute deployment system using altimeters and black powder charges</p>
+  <p>3. Designed and built a variety of model rockets and associated parts given strict design constraints</p>
+  <p>4. Analyzed key concepts like center of pressure and gravity in different rockets to achieve mission goals</p>
+  <p>5. Managed project deadlines and worked collaboratively to complete projects by chosen dates</p>
 </div>
 
 <script>
@@ -155,6 +172,20 @@ function resetInterval() {
     showSlide((index + 1) % slides.length);
   }, intervalTime);
 }
+
+// Swipe on touch screens
+(function() {
+  const box = document.querySelector('.carousel');
+  let startX = null;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < 40) return;
+    (dx < 0 ? document.querySelector('.next') : document.querySelector('.prev')).click();
+  });
+})();
 </script>
 
 </body>
