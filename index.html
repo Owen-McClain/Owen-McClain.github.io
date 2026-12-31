@@ -194,7 +194,7 @@
 
   .tiles {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 18px;
   }
 
@@ -514,6 +514,7 @@
     <div class="tiles reveal">
       <a href="#xlr" class="tile"><img src="images/ATOMRender.1.jpg" alt="" loading="lazy"><span>XLR Industries<small>Design Engineer Intern</small></span></a>
       <a href="#quikrstuff" class="tile"><img src="images/quikrstuff-rack.jpg" alt="" loading="lazy"><span>QuikrStuff<small>Assembly Technician</small></span></a>
+      <a href="#fai" class="tile"><img src="images/fai-print.svg" class="fit" alt="" loading="lazy"><span>AI Inspection Tool<small>Prints to Excel</small></span></a>
       <a href="#rockets" class="tile"><img src="images/Launch_Photo_1.jpg" alt="" loading="lazy"><span>CMU Rocket Club<small>Co-Founder &amp; Team Leader</small></span></a>
       <a href="#aircraft" class="tile"><img src="images/plane2.jpg" class="fit" alt="" loading="lazy"><span>RC Aircraft<small>Personal Project</small></span></a>
       <a href="#longboard" class="tile"><img src="images/truck1.png" class="fit" alt="" loading="lazy"><span>Longboard Truck<small>Personal Project</small></span></a>
@@ -555,6 +556,12 @@
           <span class="stat">28.4%</span>
           <p>Analyzed design changes to a rifle handguard to maximize its moment of inertia within manufacturing constraints, then ran static stress simulations in SolidWorks Simulation that reduced simulated deflection by 28.4%. The successful design is heading into its manufacturing run.</p>
         </div>
+        <div class="step" data-img="2">
+          <h3>Bolted-joint comparison</h3>
+          <span class="stat">5.4×</span>
+          <p>Compared the handguard's old and new mounting joints with hand calculations for fastener stiffness, bolt preload, slip load and drop load. The new joint's screws calculated 5.4 times stiffer in rotation, with 3.8 times the slip load at the same torque.</p>
+          <p>Used the results to recommend an assembly torque and bolt count.</p>
+        </div>
         <div class="step" data-img="3">
           <h3>Tolerance stack-up</h3>
           <p>Built an Excel root-sum-square (RSS) tolerance stack-up to find the true fit tolerances between a rifle chassis and a plastic insert.</p>
@@ -563,7 +570,7 @@
           <h3>Production-ready drawings</h3>
           <p>Applied self-taught GD&amp;T principles to produce production-ready drawings for new parts submitted to outside suppliers for quoting.</p>
           <p>Assisted in updating and maintaining CNC tool lists for in-house milling machines to standardize and streamline setups for machinists.</p>
-          <div class="chips"><span>Fusion 360</span><span>SolidWorks Simulation</span><span>GD&amp;T</span><span>Excel</span></div>
+          <div class="chips"><span>Fusion 360</span><span>SolidWorks Simulation</span><span>Bolted-joint analysis</span><span>GD&amp;T</span><span>Excel</span></div>
         </div>
       </div>
     </div>
@@ -599,9 +606,48 @@
   </div>
 </section>
 
-<!-- ================= PROJECT: ROCKET CLUB ================= -->
+<!-- ================= PROJECT: AI FIRST ARTICLE INSPECTION TOOL ================= -->
 <div id="projects"></div>
-<section class="story" id="rockets">
+<section class="story" id="fai">
+  <div class="wrap">
+    <div class="story-head reveal">
+      <span class="eyebrow">Project · 2026</span>
+      <h2>AI First Article Inspection Tool</h2>
+      <p class="meta">Built independently with Copilot: engineering prints in, printable Excel inspection sheets out</p>
+    </div>
+    <div class="story-grid">
+      <div class="story-media">
+        <div class="media-frame light">
+          <img src="images/fai-print.svg" class="contain" alt="Illustration of a sample print with five numbered dimensions" loading="lazy">
+          <img src="images/fai-sheet.svg" class="contain" alt="Illustration of an inspection sheet with tolerances and limits filled in" loading="lazy">
+          <img src="images/fai-review.svg" class="contain" alt="Illustration of an inspection sheet with one item paused for review" loading="lazy">
+        </div>
+      </div>
+      <div class="story-steps">
+        <div class="step" data-img="0">
+          <h3>Reading the print</h3>
+          <p>A first article inspection checks the first part made against every dimension on its print. I built an AI tool that reads the engineering print and pulls the information from each bubbled dimension.</p>
+        </div>
+        <div class="step" data-img="1">
+          <h3>From print to spreadsheet</h3>
+          <p>It fills in the applicable tolerances and automatically produces a printable first article inspection spreadsheet in Excel.</p>
+        </div>
+        <div class="step" data-img="2">
+          <h3>It asks when something looks wrong</h3>
+          <p>When a dimension, tolerance or symbol does not look correct, the system pauses and asks for review.</p>
+        </div>
+        <div class="step" data-img="2">
+          <h3>Rules and edge cases</h3>
+          <p>I developed the rulebook the AI follows, then tested edge cases to find and debug its mistakes.</p>
+          <div class="chips"><span>Copilot</span><span>First article inspection</span><span>GD&amp;T</span><span>Excel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECT: ROCKET CLUB ================= -->
+<section class="story flip" id="rockets">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Leadership &amp; Projects</span>
@@ -642,7 +688,7 @@
 </section>
 
 <!-- ================= PROJECT: RC AIRCRAFT ================= -->
-<section class="story flip" id="aircraft">
+<section class="story" id="aircraft">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Personal Project · 2025</span>
@@ -687,7 +733,7 @@
 </section>
 
 <!-- ================= PROJECT: LONGBOARD TRUCK ================= -->
-<section class="story" id="longboard">
+<section class="story flip" id="longboard">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">Personal Project</span>
@@ -728,7 +774,7 @@
 </section>
 
 <!-- ================= ABOUT ================= -->
-<section class="story flip" id="about">
+<section class="story" id="about">
   <div class="wrap">
     <div class="story-head reveal">
       <span class="eyebrow">About Me</span>
@@ -762,6 +808,8 @@
           <h3>Analysis &amp; technical</h3>
           <ul>
             <li><strong>Simulation:</strong> static stress simulations in SolidWorks Simulation to reduce deflection under load</li>
+            <li><strong>Bolted joints:</strong> hand calculations for preload, slip load and fastener stiffness</li>
+            <li><strong>Inspection automation:</strong> AI-assisted first article inspection sheets in Excel</li>
             <li><strong>Tolerance analysis:</strong> root-sum-square stack-ups in Excel</li>
             <li><strong>Programming:</strong> MATLAB, Excel, C++, HTML</li>
             <li><strong>Manufacturing:</strong> CNC machining (Haas lathes, mills), prototyping, fabrication</li>
@@ -892,7 +940,7 @@
     about: document.querySelector('nav a[href="#about"]'),
     contact: document.querySelector('nav a[href="#contact"]')
   };
-  const groupOf = { xlr: 'experience', quikrstuff: 'experience', rockets: 'projects', aircraft: 'projects', longboard: 'projects', about: 'about', contact: 'contact' };
+  const groupOf = { xlr: 'experience', quikrstuff: 'experience', fai: 'projects', rockets: 'projects', aircraft: 'projects', longboard: 'projects', about: 'about', contact: 'contact' };
   const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
